@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ibtissam Gaamouche | AI Engineer</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Portfolio d’Ibtissam Gaamouche, étudiante ingénieure à l’ENSAH.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root,[data-theme="dark"]{
+  --bg:#070b24;--bg2:#12104a;--violet:#7b4dff;--blue:#2fa8ff;--accent:#6df0ff;
+  --glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--text:#eef1ff;--muted:#aab2dd;
+  --nav:rgba(7,11,36,.55);--glow1:rgba(123,77,255,.35);--glow2:rgba(47,168,255,.22);
+  --tag:rgba(109,240,255,.1);--link:#2fa8ff;color-scheme:dark
+}
+[data-theme="light"]{
+  --bg:#f3f5ff;--bg2:#e4e8ff;--violet:#6a3df0;--blue:#1e8fe6;--accent:#0b7fb8;
+  --glass:rgba(255,255,255,.72);--line:rgba(40,50,120,.16);--text:#14163a;--muted:#4b5280;
+  --nav:rgba(243,245,255,.7);--glow1:rgba(123,77,255,.2);--glow2:rgba(47,168,255,.18);
+  --tag:rgba(11,127,184,.1);--link:#1768c4;color-scheme:light
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Sora',system-ui,sans-serif;color:var(--text);line-height:1.6;
+  background:
+    radial-gradient(900px 600px at 85% 5%,var(--glow1),transparent 60%),
+    radial-gradient(800px 600px at 5% 40%,var(--glow2),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));
+  background-attachment:fixed;transition:background .3s,color .3s
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:0 24px}
+header{
+  position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);
+  background:var(--nav);border-bottom:1px solid var(--line)
+}
+nav{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
+.logo{font-weight:800}
+nav ul{display:flex;gap:24px;list-style:none;font-size:.9rem;color:var(--muted)}
+nav ul a:hover{color:var(--accent)}
+.tools{display:flex;gap:8px;align-items:center}
+.tool{
+  border:1px solid var(--line);background:var(--glass);color:var(--text);
+  border-radius:999px;height:38px;min-width:42px;padding:0 12px;
+  font:600 .8rem 'Sora',sans-serif;cursor:pointer;display:grid;place-items:center
+}
+.tool:hover{border-color:var(--blue)}
+.tool svg{width:18px;height:18px}
+[data-theme="dark"] .i-sun,[data-theme="light"] .i-moon{display:none}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:12px 26px;
+  border-radius:999px;font-weight:600;font-size:.92rem;color:#fff;
+  background:linear-gradient(90deg,var(--violet),var(--blue));
+  box-shadow:0 0 24px rgba(47,168,255,.4);transition:transform .2s
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{
+  background:var(--glass);border:1px solid var(--line);
+  box-shadow:none;color:var(--text)
+}
+.hero{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:40px;
+  align-items:center;min-height:calc(100vh - 64px);padding:40px 0
+}
+.badge{
+  display:inline-block;padding:6px 14px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--line);
+  font-size:.8rem;color:var(--accent);margin-bottom:22px
+}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.12;font-weight:800}
+h1 span{
+  background:linear-gradient(90deg,var(--accent),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{color:var(--muted);margin:22px 0 32px;max-width:480px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.robot-box{position:relative;display:grid;place-items:center}
+.robot-box::before{
+  content:"";position:absolute;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(109,240,255,.35),rgba(123,77,255,.15) 60%,transparent 70%);
+  filter:blur(10px)
+}
+.robot{
+  width:min(360px,80%);position:relative;animation:float 4s ease-in-out infinite;
+  filter:drop-shadow(0 20px 40px rgba(47,168,255,.4))
+}
+@keyframes float{50%{transform:translateY(-16px)}}
+.eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.chip{
+  position:absolute;padding:10px 16px;border-radius:16px;background:var(--glass);
+  border:1px solid var(--line);backdrop-filter:blur(10px);font-size:.8rem
+}
+.chip.a{top:10%;right:0}
+.chip.b{bottom:22%;left:-4%}
+section{padding:80px 0}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:12px}
+.sub{color:var(--muted);margin-bottom:36px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{
+  padding:26px;border-radius:22px;background:var(--glass);
+  border:1px solid var(--line);backdrop-filter:blur(12px);
+  transition:transform .25s,border-color .25s
+}
+.card:hover{transform:translateY(-6px);border-color:var(--blue)}
+.card h3{font-size:1.1rem;margin-bottom:4px}
+.card p,.card li{color:var(--muted);font-size:.9rem}
+.card .meta{font-size:.78rem;color:var(--accent);margin-bottom:12px}
+.card ul{padding-left:18px;display:grid;gap:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{
+  font-size:.72rem;padding:4px 10px;border-radius:999px;
+  background:var(--tag);color:var(--accent)
+}
+.card a.link{display:inline-block;margin-top:16px;font-size:.85rem;color:var(--link)}
+.skills .card h3{color:var(--accent);margin-bottom:8px}
+.social{display:flex;gap:10px;margin-top:26px}
+.social a{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--glass);border:1px solid var(--line);
+  transition:transform .2s,border-color .2s
+}
+.social a:hover{transform:translateY(-3px);border-color:var(--blue)}
+.social .ico{width:20px;height:20px}
+.carousel{position:relative}
+.track{
+  display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;scroll-behavior:smooth;padding:6px 2px 10px
+}
+.track::-webkit-scrollbar{display:none}
+.slide{
+  flex:0 0 100%;scroll-snap-align:center;display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  grid-template-areas:"head list" "meta list" "tags list";
+  grid-template-rows:auto auto 1fr;column-gap:40px;padding:34px
+}
+.slide:hover{transform:none}
+.slide .job-head{grid-area:head;margin-bottom:10px}
+.slide .meta{grid-area:meta}
+.slide ul{grid-area:list;align-content:center;gap:14px}
+.slide li{font-size:.98rem}
+.slide .tags{grid-area:tags;align-self:start;margin-top:6px}
+.car-nav{
+  display:flex;justify-content:center;align-items:center;
+  gap:16px;margin-top:20px
+}
+.car-nav .tool{width:42px;padding:0;font-size:1.1rem}
+.dots{display:flex;gap:8px}
+.dots button{
+  width:10px;height:10px;padding:0;border-radius:999px;
+  border:0;background:var(--line);cursor:pointer;
+  transition:width .25s,background .25s
+}
+.dots button.on{width:28px;background:linear-gradient(90deg,var(--violet),var(--blue))}
+.job-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.job-head h3{margin:0}
+.logo-box{flex:none;height:56px;display:flex;align-items:center}
+.logo-box img{height:100%;width:auto;max-width:130px;object-fit:contain}
+.logo-box.fb{
+  width:56px;justify-content:center;border-radius:14px;
+  background:linear-gradient(135deg,var(--violet),var(--blue));
+  color:#fff;font-weight:800
+}
+.logo-box .dk{display:none}
+[data-theme="dark"] .logo-box .dk{display:block}
+[data-theme="dark"] .logo-box .lt{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip-s{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;
+  border-radius:999px;font-size:.78rem;background:var(--tag);
+  border:1px solid var(--line);color:var(--text)
+}
+.ico{
+  width:16px;height:16px;flex:none;background:var(--accent);
+  -webkit-mask:var(--i) center/contain no-repeat;
+  mask:var(--i) center/contain no-repeat
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+
+/* PROJECTS CAROUSEL */
+.projects-carousel{position:relative;overflow:hidden;padding:10px 2px 25px}
+.projects-track{
+  display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;scroll-behavior:smooth
+}
+.projects-track::-webkit-scrollbar{display:none}
+.project-slide{
+  flex:0 0 100%;min-width:0;scroll-snap-align:center;
+  display:grid;grid-template-columns:1fr 1fr;gap:35px;
+  align-items:center;min-height:350px;padding:34px;
+  border-radius:26px;background:var(--glass);
+  border:1px solid var(--line);backdrop-filter:blur(14px);
+  transition:border-color .3s
+}
+.project-slide:hover{border-color:var(--blue)}
+.project-visual{
+  min-height:260px;border-radius:20px;display:grid;place-items:center;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 30% 30%,var(--glow1),transparent 60%),
+    linear-gradient(135deg,var(--bg2),var(--bg));
+  border:1px solid var(--line)
+}
+.project-number{
+  position:absolute;top:16px;left:18px;font-size:.8rem;
+  color:var(--accent);letter-spacing:3px
+}
+.project-icon{
+  font-size:5rem;filter:drop-shadow(0 0 25px var(--glow2));
+  animation:float 4s ease-in-out infinite
+}
+.project-info .project-category{
+  color:var(--accent);font-size:.78rem;
+  text-transform:uppercase;letter-spacing:2px;margin-bottom:12px
+}
+.project-info h3{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:14px}
+.project-info p{color:var(--muted);font-size:.9rem;line-height:1.8}
+.project-info .tags{margin-top:20px}
+.project-controls{
+  display:flex;justify-content:center;align-items:center;
+  gap:18px;margin-top:20px
+}
+.project-controls .tool{width:42px;padding:0;font-size:1.1rem}
+.project-dots{display:flex;gap:8px}
+.project-dots button{
+  width:9px;height:9px;padding:0;border:0;border-radius:20px;
+  background:var(--line);cursor:pointer;
+  transition:width .25s,background .25s
+}
+.project-dots button.active{
+  width:27px;background:linear-gradient(90deg,var(--violet),var(--blue))
+}
+.contact{text-align:center}
+.contact .cta{justify-content:center}
+footer{
+  text-align:center;padding:30px;color:var(--muted);
+  font-size:.8rem;border-top:1px solid var(--line)
+}
+a:focus-visible,.btn:focus-visible,.tool:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px
+}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-inline:auto}
+  .cta,.social{justify-content:center}
+  nav ul,.chip,.nav-cta{display:none}
+  .slide{
+    grid-template-columns:1fr;
+    grid-template-areas:"head" "meta" "list" "tags"
+  }
+  .project-slide{grid-template-columns:1fr;gap:22px;padding:22px}
+  .project-visual{min-height:200px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#top">Ibtissam GAAMOUCHE</a>
+  <ul>
+    <li><a href="#projets" data-i18n="nav_projects"></a></li>
+    <li><a href="#competences" data-i18n="nav_skills"></a></li>
+    <li><a href="#experience" data-i18n="nav_exp"></a></li>
+    <li><a href="#contact" data-i18n="nav_contact"></a></li>
+  </ul>
+  <div class="tools">
+    <button class="tool" id="lang" type="button" aria-label="Changer de langue / Switch language">EN</button>
+    <button class="tool" id="theme" type="button" aria-label="Mode jour / nuit">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
+    <a class="btn nav-cta" href="#contact" data-i18n="btn_contact"></a>
+  </div>
+</nav>
+</div>
+</header>
+
+<main class="wrap" id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <span class="badge" data-i18n="badge"></span>
+    <h1 data-i18n="h1"></h1>
+    <p data-i18n="hero_p"></p>
+    <div class="cta">
+      <a class="btn" href="#projets" data-i18n="btn_projects"></a>
+      <a class="btn ghost" href="CV_Ibtissam_Gaamouche.pdf" target="_blank" data-i18n="btn_cv"></a>
+    </div>
+    <div class="social">
+      <a href="https://github.com/ibtissam-12" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg)"></span>
+      </a>
+      <a href="https://www.linkedin.com/in/ibtissam-gaamouche" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/linkedin.svg)"></span>
+      </a>
+      <a href="mailto:ibtissamgaamouche@gmail.com" aria-label="Email">
+        <span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/gmail.svg)"></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="robot-box">
+    <svg class="robot" viewBox="0 0 300 340" role="img" aria-label="Robot IA">
+      <defs>
+        <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff"/>
+          <stop offset="1" stop-color="#c9d4ff"/>
+        </linearGradient>
+        <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1a1160"/>
+          <stop offset="1" stop-color="#0a0b2e"/>
+        </linearGradient>
+        <radialGradient id="glow">
+          <stop offset="0" stop-color="#6df0ff"/>
+          <stop offset="1" stop-color="#2fa8ff"/>
+        </radialGradient>
+      </defs>
+      <line x1="150" y1="24" x2="150" y2="52" stroke="#c9d4ff" stroke-width="5"/>
+      <circle cx="150" cy="20" r="9" fill="url(#glow)"/>
+      <ellipse cx="38" cy="130" rx="16" ry="34" fill="url(#body)"/>
+      <ellipse cx="262" cy="130" rx="16" ry="34" fill="url(#body)"/>
+      <rect x="50" y="50" width="200" height="160" rx="70" fill="url(#body)"/>
+      <rect x="68" y="72" width="164" height="116" rx="48" fill="url(#screen)"/>
+      <ellipse class="eye" cx="115" cy="126" rx="15" ry="20" fill="url(#glow)"/>
+      <ellipse class="eye" cx="185" cy="126" rx="15" ry="20" fill="url(#glow)"/>
+      <path d="M130 160 Q150 175 170 160" stroke="#6df0ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="95" y="218" width="110" height="90" rx="40" fill="url(#body)"/>
+      <circle cx="150" cy="262" r="16" fill="url(#glow)" opacity=".9"/>
+      <ellipse cx="82" cy="262" rx="18" ry="34" fill="url(#body)" transform="rotate(14 82 262)"/>
+      <ellipse cx="218" cy="262" rx="18" ry="34" fill="url(#body)" transform="rotate(-14 218 262)"/>
+    </svg>
+    <div class="chip a">Generative AI</div>
+    <div class="chip b">Data engineering</div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2 data-i18n="exp_t"></h2>
+  <p class="sub" data-i18n="exp_s"></p>
+  <div class="carousel">
+    <div class="track" id="expTrack">
+      <article class="card slide">
+        <div class="job-head">
+          <div class="logo-box">
+            <img src="images/arimayi.png" alt="Logo AriMayi" onerror="logoFail(this,'AM')">
+          </div>
+          <h3 data-i18n="e1_t"></h3>
+        </div>
+        <div class="meta" data-i18n="e1_m"></div>
+        <ul data-i18n="e1"></ul>
+        <div class="tags">
+          <span>Django REST</span><span>Ollama · Llama 3.1</span>
+          <span>Celery</span><span>pytest</span>
+        </div>
+      </article>
+      <article class="card slide">
+        <div class="job-head">
+          <div class="logo-box">
+            <img class="lt" src="images/talents-associate.png" alt="Logo Talents Associate" onerror="logoFail(this,'TA')">
+            <img class="dk" src="images/talents-associate-dark.png" alt="" onerror="this.remove()">
+          </div>
+          <h3 data-i18n="e2_t"></h3>
+        </div>
+        <div class="meta" data-i18n="e2_m"></div>
+        <ul data-i18n="e2"></ul>
+        <div class="tags">
+          <span>Flask</span><span>React.js</span><span>PostgreSQL</span><span>TF-IDF</span>
+        </div>
+      </article>
+    </div>
+    <div class="car-nav">
+      <button class="tool" id="expPrev" type="button" aria-label="Previous">&#8249;</button>
+      <div class="dots" id="expDots"></div>
+      <button class="tool" id="expNext" type="button" aria-label="Next">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projets">
+  <h2 data-i18n="projects_t"></h2>
+  <p class="sub" data-i18n="projects_s"></p>
+  <div class="projects-carousel">
+    <div class="projects-track" id="projectsTrack">
+
+      <!-- PROJECT 1: JOB INTELLIGENT -->
+      <article class="project-slide">
+        <div class="project-visual">
+          <span class="project-number">01 / 04</span>
+          <span class="project-icon" aria-hidden="true">📊</span>
+        </div>
+        <div class="project-info">
+          <div class="project-category" data-i18n="pc1"></div>
+          <h3>Job Intelligent</h3>
+          <p data-i18n="p2"></p>
+          <div class="tags">
+            <span>Python</span><span>Scrapy</span><span>Airflow</span>
+            <span>MinIO</span><span>PostgreSQL</span><span>Power BI</span>
+          </div>
+          <a class="link" href="https://github.com/Moaad-Daoudi/job-intelligent" target="_blank" rel="noopener noreferrer" data-i18n="gh"></a>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: FACESENSE -->
+      <article class="project-slide">
+        <div class="project-visual">
+          <span class="project-number">02 / 04</span>
+          <span class="project-icon" aria-hidden="true">🧠</span>
+        </div>
+        <div class="project-info">
+          <div class="project-category" data-i18n="pc2"></div>
+          <h3>FaceSense</h3>
+          <p data-i18n="p1"></p>
+          <div class="tags">
+            <span>Python</span><span>TensorFlow</span>
+            <span>OpenCV</span><span>Streamlit</span><span>FER2013</span>
+          </div>
+          <a class="link" href="https://github.com/ibtissam-12/FaceSense" target="_blank" rel="noopener noreferrer" data-i18n="gh"></a>
+        </div>
+      </article>
+
+      <!-- PROJECT 3: NETWORK INTRUSION DETECTION -->
+      <article class="project-slide">
+        <div class="project-visual">
+          <span class="project-number">03 / 04</span>
+          <span class="project-icon" aria-hidden="true">🛡️</span>
+        </div>
+        <div class="project-info">
+          <div class="project-category" data-i18n="pc3"></div>
+          <h3 data-i18n="p3_t"></h3>
+          <p data-i18n="p3"></p>
+          <div class="tags">
+            <span>Python</span><span>Scikit-learn</span>
+            <span>TensorFlow</span><span>NSL-KDD</span>
+          </div>
+          <!-- Add the repository link here when available -->
+        </div>
+      </article>
+
+      <!-- PROJECT 4: THESIS DEFENSE MANAGEMENT -->
+      <article class="project-slide">
+        <div class="project-visual">
+          <span class="project-number">04 / 04</span>
+          <span class="project-icon" aria-hidden="true">🎓</span>
+        </div>
+        <div class="project-info">
+          <div class="project-category" data-i18n="pc4"></div>
+          <h3 data-i18n="p6_t"></h3>
+          <p data-i18n="p6"></p>
+          <div class="tags">
+            <span>Java EE</span><span>SQL</span>
+          </div>
+          <a class="link" href="https://github.com/Siham2014/Soutenance_pfe" target="_blank" rel="noopener noreferrer" data-i18n="gh"></a>
+        </div>
+      </article>
+
+    </div>
+    <div class="project-controls">
+      <button class="tool" id="projectPrev" type="button" aria-label="Previous project">&#8249;</button>
+      <div class="project-dots" id="projectDots"></div>
+      <button class="tool" id="projectNext" type="button" aria-label="Next project">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="competences" class="skills">
+  <h2 data-i18n="skills_t"></h2>
+  <p class="sub" data-i18n="skills_s"></p>
+  <div class="grid">
+    <div class="card">
+      <h3 data-i18n="s1_t"></h3>
+      <div class="chips" data-sk="ai"></div>
+    </div>
+    <div class="card">
+      <h3>Data Engineering</h3>
+      <div class="chips" data-sk="data"></div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="s3_t"></h3>
+      <div class="chips" data-sk="back"></div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="s4_t"></h3>
+      <div class="chips" data-sk="db"></div>
+    </div>
+    <div class="card">
+      <h3>DevOps &amp; Tools</h3>
+      <div class="chips" data-sk="ops"></div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="s6_t"></h3>
+      <p data-i18n="s6"></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2 data-i18n="contact_t"></h2>
+  <p class="sub" style="margin-inline:auto" data-i18n="contact_s"></p>
+  <div class="cta">
+    <a class="btn" href="mailto:ibtissamgaamouche@gmail.com">
+      <span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/gmail.svg)"></span>
+      <span data-i18n="email"></span>
+    </a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/ibtissam-gaamouche" target="_blank" rel="noopener noreferrer">
+      <span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/linkedin.svg)"></span>
+      LinkedIn
+    </a>
+    <a class="btn ghost" href="https://github.com/ibtissam-12" target="_blank" rel="noopener noreferrer">
+      <span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg)"></span>
+      GitHub
+    </a>
+  </div>
+</section>
+
+</main>
+<footer>© 2026 Ibtissam Gaamouche</footer>
+
+<script>
+const T={
+fr:{
+ nav_projects:"Projets",nav_skills:"Compétences",nav_exp:"Expérience",nav_contact:"Contact",
+ btn_contact:"Me contacter",badge:"Disponible pour un PFE 2027",
+ h1:"<span>Ingénieure IA</span> · IA générative, LLM et ingénierie des données",
+ hero_p:"Étudiante ingénieure en 5e année en IA et transformation digitale à l’ENSAH. Je conçois des applications basées sur des LLM, des API robustes et des pipelines de données.",
+ btn_projects:"Voir mes projets",btn_cv:"Télécharger mon CV",
+ exp_t:"Expérience",exp_s:"Mes stages en ingénierie IA et en développement.",
+ e1_t:"Stagiaire en ingénierie IA · AriMayi",
+ e1_m:"Juil. – août 2026 · France (à distance)",
+ e1:"<li>Conception d’un module d’analyse de dépôts logiciels avec Django REST Framework, selon une architecture en couches avec injection de dépendances.</li><li>Intégration d’un LLM hébergé en local (Ollama, Llama 3.1) pour produire des rapports explicables, avec citations des sources, vérifiables et confidentiels.</li><li>Traitement IA asynchrone avec Celery et API REST d’analyse automatisée des dépôts et de la documentation.</li><li>Plus de 380 tests automatisés avec pytest, contrats d’API validés avec Postman, travail avec Git, pull requests et revues de code.</li>",
+ e2_t:"Stagiaire développement web et IA · Talents Associate",
+ e2_m:"Juil. – août 2025 · Casablanca-Settat (à distance)",
+ e2:"<li>Développement d’une plateforme web de gestion du recrutement avec suivi des candidatures.</li><li>Système de correspondance CV-offre avec TF-IDF et similarité de texte pour mesurer la pertinence d’un candidat.</li><li>API REST et développement front-end et back-end avec Flask, React.js et PostgreSQL.</li>",
+ projects_t:"Projets",
+ projects_s:"Une sélection de ce que j’ai construit, avec le problème, la solution et les technologies.",
+ gh:"Voir sur GitHub",
+ pc1:"Data Engineering · Analyse de données",
+ pc2:"Intelligence artificielle · Vision par ordinateur",
+ pc3:"Machine Learning · Cybersécurité",
+ pc4:"Génie logiciel · Java",
+ p1:"Système de reconnaissance faciale et d’analyse des émotions en temps réel. Comparaison de CNN, MobileNetV2 et ResNet50 par transfer learning sur FER2013.",
+ p2:"Pipeline de data engineering de bout en bout : collecte, traitement, stockage et analyse des offres d’emploi (ETL avec Scrapy et Airflow, data lake MinIO, entrepôt PostgreSQL, tableaux de bord Power BI).",
+ p3_t:"Détection d’intrusion réseau",
+ p3:"Système de détection d’intrusion par machine learning sur NSL-KDD : prétraitement, feature engineering et classification des attaques.",
+ p6_t:"Gestion des soutenances",
+ p6:"Application Java EE de planification des soutenances de thèse à l’ENSAH.",
+ skills_t:"Compétences",skills_s:"Les outils que j’utilise le plus.",
+ s1_t:"IA et IA générative",s3_t:"Backend et génie logiciel",s4_t:"Bases de données",
+ s6_t:"Langues",s6:"Arabe (langue maternelle), français (B2), anglais (B2, EF SET), espagnol (A2)",
+ contact_t:"Travaillons ensemble",
+ contact_s:"Je cherche un stage de fin d’études (PFE) en 2027 en ingénierie IA, IA générative, machine learning ou data engineering.",
+ email:"Envoyer un email"
+},
+en:{
+ nav_projects:"Projects",nav_skills:"Skills",nav_exp:"Experience",nav_contact:"Contact",
+ btn_contact:"Contact me",badge:"Available for a 2027 final-year internship",
+ h1:"<span>AI Engineer</span> · Generative AI, LLMs and Data Engineering",
+ hero_p:"Fifth-year AI and digital transformation engineering student at ENSAH. I build LLM-based applications, robust APIs and data pipelines.",
+ btn_projects:"See my projects",btn_cv:"Download my CV",
+ exp_t:"Experience",exp_s:"My AI engineering and development internships.",
+ e1_t:"AI Engineering Intern · AriMayi",e1_m:"Jul – Aug 2026 · France (remote)",
+ e1:"<li>Designed an AI-powered software repository analysis module with Django REST Framework, using a layered, dependency-injected architecture.</li><li>Integrated a locally hosted LLM (Ollama, Llama 3.1) to generate explainable reports with citation grounding, for verifiable and confidential output.</li><li>Implemented asynchronous AI processing with Celery and REST APIs for automated repository and documentation analysis.</li><li>Wrote 380+ automated tests with pytest, validated API contracts with Postman, and worked with Git, pull requests and code reviews.</li>",
+ e2_t:"Web Development & AI Intern · Talents Associate",
+ e2_m:"Jul – Aug 2025 · Casablanca-Settat (remote)",
+ e2:"<li>Developed a web-based recruitment management platform for tracking candidate applications.</li><li>Built a CV-to-job matching system using TF-IDF and text similarity to measure candidate relevance.</li><li>Built REST APIs and contributed to front-end and back-end development with Flask, React.js and PostgreSQL.</li>",
+ projects_t:"Projects",
+ projects_s:"A selection of what I have built, with the problem, the solution and the technologies.",
+ gh:"View on GitHub",
+ pc1:"Data Engineering · Analytics",
+ pc2:"Artificial Intelligence · Computer Vision",
+ pc3:"Machine Learning · Cybersecurity",
+ pc4:"Software Engineering · Java",
+ p1:"Real-time face recognition and emotion analysis system. Compared CNN, MobileNetV2 and ResNet50 with transfer learning on FER2013.",
+ p2:"End-to-end data engineering pipeline to collect, process, store and analyze job market data (ETL with Scrapy and Airflow, MinIO data lake, PostgreSQL warehouse, Power BI dashboards).",
+ p3_t:"Network intrusion detection",
+ p3:"Machine learning intrusion detection system on NSL-KDD: preprocessing, feature engineering and attack classification.",
+ p6_t:"Thesis defense management",
+ p6:"Java EE application for scheduling thesis defenses at ENSAH.",
+ skills_t:"Skills",skills_s:"The tools I use the most.",
+ s1_t:"AI & Generative AI",s3_t:"Backend & Software Engineering",s4_t:"Databases",
+ s6_t:"Languages",s6:"Arabic (native), French (B2), English (B2, EF SET), Spanish (A2)",
+ contact_t:"Let’s work together",
+ contact_s:"I am looking for a 2027 final-year internship (PFE) in AI engineering, generative AI, machine learning or data engineering.",
+ email:"Send an email"
+}
+};
+
+function logoFail(img,text){
+  const box=img.parentNode;
+  box.classList.add("fb");
+  box.textContent=text;
+}
+
+const ICON="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/";
+
+const SK={
+ ai:[
+  ["Machine Learning"],["Deep Learning"],["Computer Vision"],["NLP"],
+  ["LLMs","ollama"],["Generative AI"],["TensorFlow","tensorflow"],
+  ["Scikit-learn","scikitlearn"],["OpenCV","opencv"]
+ ],
+ data:[
+  ["Apache Airflow","apacheairflow"],["Scrapy","scrapy"],["MinIO","minio"],
+  ["ETL pipelines"],["Pandas","pandas"],["NumPy","numpy"],["Power BI"]
+ ],
+ back:[
+  ["Python","python"],["Django REST","django"],["Flask","flask"],
+  ["REST APIs"],["Celery","celery"],["Java / Java EE","openjdk"],["React.js","react"]
+ ],
+ db:[["PostgreSQL","postgresql"],["MySQL","mysql"]],
+ ops:[
+  ["Docker","docker"],["Git","git"],["GitHub","github"],
+  ["Postman","postman"],["Microsoft Azure"]
+ ]
+};
+
+document.querySelectorAll("[data-sk]").forEach(box=>{
+  box.innerHTML=SK[box.dataset.sk].map(([name,icon])=>
+    '<span class="chip-s">'+
+    (icon
+      ? '<span class="ico" style="--i:url('+ICON+icon+'.svg)"></span>'
+      : '<span class="dot"></span>')+
+    name+'</span>'
+  ).join("");
+});
+
+const root=document.documentElement;
+
+function store(key,value){
+  try{localStorage.setItem(key,value)}catch(error){}
+}
+function load(key){
+  try{return localStorage.getItem(key)}catch(error){return null}
+}
+
+function setLang(language){
+  root.lang=language;
+  document.querySelectorAll("[data-i18n]").forEach(element=>{
+    const value=T[language][element.dataset.i18n];
+    if(value!==undefined) element.innerHTML=value;
+  });
+  document.getElementById("lang").textContent=language==="fr"?"EN":"FR";
+  document.title=language==="fr"
+    ?"Ibtissam Gaamouche | Ingénieure IA & IA générative"
+    :"Ibtissam Gaamouche | AI Engineer & Generative AI";
+  store("lang",language);
+}
+
+function setTheme(theme){
+  root.dataset.theme=theme;
+  store("theme",theme);
+}
+
+const savedLang=load("lang")||
+  ((navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en");
+
+const savedTheme=load("theme")||
+  (window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+
+setLang(savedLang);
+setTheme(savedTheme);
+
+document.getElementById("lang").onclick=()=>{
+  setLang(root.lang==="fr"?"en":"fr");
+};
+document.getElementById("theme").onclick=()=>{
+  setTheme(root.dataset.theme==="dark"?"light":"dark");
+};
+
+/* EXPERIENCE CAROUSEL */
+(function(){
+  const track=document.getElementById("expTrack");
+  if(!track)return;
+  const slides=[...track.children];
+  const dots=document.getElementById("expDots");
+
+  slides.forEach((_,index)=>{
+    const dot=document.createElement("button");
+    dot.type="button";
+    dot.setAttribute("aria-label","Slide "+(index+1));
+    dot.onclick=()=>go(index);
+    dots.appendChild(dot);
+  });
+
+  function getIndex(){
+    return Math.round(track.scrollLeft/(slides[0].offsetWidth+22));
+  }
+  function go(index){
+    index=Math.max(0,Math.min(slides.length-1,index));
+    track.scrollTo({
+      left:index*(slides[0].offsetWidth+22),
+      behavior:"smooth"
+    });
+  }
+  function update(){
+    const index=getIndex();
+    [...dots.children].forEach((dot,i)=>{
+      dot.classList.toggle("on",i===index);
+    });
+  }
+  track.addEventListener("scroll",update,{passive:true});
+  document.getElementById("expPrev").onclick=()=>go(getIndex()-1);
+  document.getElementById("expNext").onclick=()=>go(getIndex()+1);
+  window.addEventListener("resize",update);
+  update();
+})();
+
+/* PROJECTS CAROUSEL */
+(function(){
+  const track=document.getElementById("projectsTrack");
+  if(!track)return;
+  const slides=[...track.children];
+  const dots=document.getElementById("projectDots");
+  const prev=document.getElementById("projectPrev");
+  const next=document.getElementById("projectNext");
+
+  slides.forEach((_,index)=>{
+    const dot=document.createElement("button");
+    dot.type="button";
+    dot.setAttribute("aria-label","Project "+(index+1));
+    dot.onclick=()=>go(index);
+    dots.appendChild(dot);
+  });
+
+  function getIndex(){
+    if(!slides.length)return 0;
+    const first=slides[0].getBoundingClientRect();
+    const current=track.getBoundingClientRect();
+    const gap=22;
+    return Math.max(0,Math.min(
+      slides.length-1,
+      Math.round((current.left-first.left)/(slides[0].offsetWidth+gap))
+    ));
+  }
+  function go(index){
+    index=Math.max(0,Math.min(slides.length-1,index));
+    const slide=slides[index];
+    track.scrollTo({
+      left:slide.offsetLeft-track.offsetLeft,
+      behavior:"smooth"
+    });
+  }
+  function update(){
+    const index=getIndex();
+    [...dots.children].forEach((dot,i)=>{
+      dot.classList.toggle("active",i===index);
+    });
+  }
+  track.addEventListener("scroll",update,{passive:true});
+  prev.onclick=()=>go(getIndex()-1);
+  next.onclick=()=>go(getIndex()+1);
+  window.addEventListener("resize",update);
+  update();
+})();
+</script>
+</body>
+</html>
